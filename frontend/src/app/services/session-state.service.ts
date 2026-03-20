@@ -13,7 +13,6 @@ export class SessionStateService {
   systemPrompt: string = '';
   policyCheckerSystemPrompt: string = '';
   agentTurns: SessionTurnEntry[] = [];
-  mode: 'lenient' | 'strict' = 'strict';
   policyCheckCalls: PolicyCheckCall[] = [];
   showFullPrompt: boolean = false;
   autoExecuteEnabled: boolean = true;
@@ -28,7 +27,6 @@ export class SessionStateService {
     this.timelineSteps = [];
     this.activePolicyChunks = [];
     this.activePolicySources = [];
-    this.mode = 'strict';
     this.systemPrompt = '';
     this.policyCheckerSystemPrompt = '';
     this.agentTurns = [];

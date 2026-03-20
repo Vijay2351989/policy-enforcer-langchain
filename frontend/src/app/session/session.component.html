@@ -40,31 +40,6 @@
           aria-label="Enforcer session ID" />
       </div>
 
-      <div class="form-group">
-        <label class="form-label">Enforcement Mode</label>
-        <div class="mode-toggle-group">
-          <button
-            type="button"
-            class="mode-btn"
-            [class.mode-btn--active]="mode === 'strict'"
-            [disabled]="loading"
-            (click)="mode = 'strict'">
-            <span class="mode-btn__label">Strict</span>
-            <span class="mode-btn__desc">Reject on ambiguity</span>
-          </button>
-          <button
-            type="button"
-            class="mode-btn"
-            [class.mode-btn--active]="mode === 'lenient'"
-            [disabled]="loading"
-            (click)="mode = 'lenient'">
-            <span class="mode-btn__label">Lenient</span>
-            <span class="mode-btn__desc">Allow on ambiguity</span>
-          </button>
-        </div>
-        <p class="form-hint">Applies only when the policy checker is uncertain. Clear violations are always rejected.</p>
-      </div>
-
       <div *ngIf="errorMessage" class="alert alert-error">
         {{ errorMessage }}
       </div>

@@ -1,12 +1,7 @@
 import { Routes } from '@angular/router';
 
 export const routes: Routes = [
-  { path: '', redirectTo: 'setup', pathMatch: 'full' },
-  {
-    path: 'setup',
-    loadComponent: () =>
-      import('./setup/setup.component').then(m => m.SetupComponent),
-  },
+  { path: '', redirectTo: 'enforcer', pathMatch: 'full' },
   {
     path: 'enforcer',
     loadComponent: () =>

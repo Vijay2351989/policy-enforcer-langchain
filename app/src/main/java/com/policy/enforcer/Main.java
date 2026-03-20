@@ -1,6 +1,5 @@
 package com.policy.enforcer;
 
-import com.policy.enforcer.api.DocumentController;
 import com.policy.enforcer.api.EnforcerController;
 import com.policy.enforcer.api.SessionController;
 import io.javalin.Javalin;
@@ -8,8 +7,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Application entry point. Registers all HTTP routes for the three modules:
- * Setup, Enforcer, and Session.
+ * Application entry point. Registers all HTTP routes for the Enforcer and Session modules.
  */
 public class Main {
 
@@ -20,16 +18,8 @@ public class Main {
             config.bundledPlugins.enableCors(cors -> cors.addRule(it -> it.anyHost()));
         }).start(8080);
 
-        var documentController = new DocumentController();
         var enforcerController = new EnforcerController();
         var sessionController = new SessionController();
-
-        // Setup routes
-        app.get("/api/documents", documentController::list);
-        app.post("/api/documents", documentController::upload);
-        app.delete("/api/documents/{name}", documentController::delete);
-        app.post("/api/embeddings/create", documentController::createEmbeddings);
-        app.get("/api/embeddings/status", documentController::embeddingStatus);
 
         // Enforcer routes
         app.post("/api/enforcer/start", enforcerController::start);

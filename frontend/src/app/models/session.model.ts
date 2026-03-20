@@ -63,7 +63,6 @@ export interface TimelineStep {
 export interface StartSessionRequest {
   goal: string;
   enforcerSessionId: string;
-  mode: 'lenient' | 'strict';
 }
 
 // ---------------------------------------------------------------------------

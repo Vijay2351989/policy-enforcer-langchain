@@ -124,9 +124,6 @@ export class SessionComponent implements OnInit, OnDestroy {
   get policyCheckCalls(): PolicyCheckCall[] { return this.sessionState.policyCheckCalls; }
   set policyCheckCalls(v: PolicyCheckCall[]) { this.sessionState.policyCheckCalls = v; }
 
-  get mode(): 'lenient' | 'strict' { return this.sessionState.mode; }
-  set mode(v: 'lenient' | 'strict') { this.sessionState.mode = v; }
-
   // -------------------------------------------------------------------------
   // Lifecycle
   // -------------------------------------------------------------------------
@@ -185,7 +182,6 @@ export class SessionComponent implements OnInit, OnDestroy {
     this.api.startSession({
       goal: goalText,
       enforcerSessionId: this.enforcerSessionId.trim(),
-      mode: this.mode,
     }).subscribe({
       next: (response: any) => {
         this.sessionId = response.sessionId;
