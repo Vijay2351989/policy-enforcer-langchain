@@ -1,0 +1,466 @@
+<!-- ================================================================ -->
+<!-- START FORM                                                      -->
+<!-- ================================================================ -->
+<div *ngIf="showStartForm" class="start-overlay">
+  <div class="start-card">
+
+    <div class="start-card__header">
+      <h1 class="start-card__title">Start Onboarding Session</h1>
+      <p class="start-card__subtitle">
+        Define a goal and optionally link a confirmed policy context from the Enforcer step.
+      </p>
+    </div>
+
+    <div class="start-card__body">
+
+      <div class="form-group">
+        <label class="form-label" for="goalInput">Your Onboarding Goal</label>
+        <textarea
+          id="goalInput"
+          class="form-textarea"
+          rows="4"
+          placeholder="e.g. Onboard John Doe as a Senior Engineer in the payments team, salary $120,000, starting March 20th"
+          [(ngModel)]="goal"
+          (keydown)="onGoalKeydown($event)"
+          [disabled]="loading"
+          aria-label="Onboarding goal">
+        </textarea>
+        <p class="form-hint">Cmd+Enter to submit</p>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="enforcerSessionId">Policy Session ID <span class="optional-label">(optional)</span></label>
+        <input
+          id="enforcerSessionId"
+          type="text"
+          class="form-input"
+          placeholder="Paste the session ID from the Enforcer step"
+          [(ngModel)]="enforcerSessionId"
+          [disabled]="loading"
+          aria-label="Enforcer session ID" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Enforcement Mode</label>
+        <div class="mode-toggle-group">
+          <button
+            type="button"
+            class="mode-btn"
+            [class.mode-btn--active]="mode === 'strict'"
+            [disabled]="loading"
+            (click)="mode = 'strict'">
+            <span class="mode-btn__label">Strict</span>
+            <span class="mode-btn__desc">Reject on ambiguity</span>
+          </button>
+          <button
+            type="button"
+            class="mode-btn"
+            [class.mode-btn--active]="mode === 'lenient'"
+            [disabled]="loading"
+            (click)="mode = 'lenient'">
+            <span class="mode-btn__label">Lenient</span>
+            <span class="mode-btn__desc">Allow on ambiguity</span>
+          </button>
+        </div>
+        <p class="form-hint">Applies only when the policy checker is uncertain. Clear violations are always rejected.</p>
+      </div>
+
+      <div *ngIf="errorMessage" class="alert alert-error">
+        {{ errorMessage }}
+      </div>
+
+    </div>
+
+    <div class="start-card__footer">
+      <button
+        class="btn btn-primary btn-block"
+        [disabled]="!goal.trim() || loading"
+        (click)="onStartSession()">
+        <span *ngIf="loading" class="spinner spinner--white"></span>
+        <span>{{ loading ? 'Starting...' : 'Start Session' }}</span>
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ================================================================ -->
+<!-- EXECUTION SHELL (three columns)                                 -->
+<!-- ================================================================ -->
+<div *ngIf="!showStartForm" class="session-shell">
+
+  <!-- ============================================================ -->
+  <!-- LEFT COLUMN — Goal & Policies (25%)                         -->
+  <!-- ============================================================ -->
+  <aside class="col col-left">
+
+    <div class="col-inner">
+
+      <!-- Goal card -->
+      <div class="panel-card goal-card">
+        <h3 class="panel-card__title">Onboarding Goal</h3>
+        <p class="goal-text">{{ goal }}</p>
+      </div>
+
+      <!-- Session info -->
+      <div *ngIf="sessionId" class="panel-card session-meta">
+        <h3 class="panel-card__title">Session</h3>
+        <p class="session-id">{{ sessionId }}</p>
+        <p class="step-count">{{ timelineSteps.length }} step{{ timelineSteps.length !== 1 ? 's' : '' }} completed</p>
+        <button type="button" class="btn-new-session" (click)="onNewSession()">New Session</button>
+      </div>
+
+      <!-- System Prompts accordion — shows both session agent and policy checker prompts -->
+      <div class="panel-card">
+        <div class="panel-card__title-row">
+          <h3 class="panel-card__title">
+            System Prompts
+          </h3>
+        </div>
+
+        <!-- Active policy source badges summary -->
+        <div *ngIf="activePolicyChunks.length === 0" class="empty-hint">
+          No policy constraints active — agent executing without restrictions.
+        </div>
+        <div *ngIf="activePolicyChunks.length" class="policy-badges-row" style="margin-bottom: 10px;">
+          <span
+            *ngFor="let chunk of activePolicyChunks"
+            class="source-badge source-badge--mini"
+            [ngClass]="sourceBadgeClass(chunk.source)">
+            {{ chunk.source }}
+          </span>
+        </div>
+
+        <!-- Session Agent Prompt toggle -->
+        <div class="prompt-section">
+          <button type="button" class="prompt-toggle" (click)="showFullPrompt = !showFullPrompt">
+            {{ showFullPrompt ? '&#9662;' : '&#9656;' }} Session Agent Prompt
+          </button>
+          <pre *ngIf="showFullPrompt" class="system-prompt-text">{{ systemPrompt }}</pre>
+          <div *ngIf="showFullPrompt && !systemPrompt" class="full-prompt-loading">Loading...</div>
+        </div>
+
+        <!-- Policy Checker Prompt toggle -->
+        <div class="prompt-section">
+          <button type="button" class="prompt-toggle" (click)="showPolicyCheckerPrompt = !showPolicyCheckerPrompt">
+            {{ showPolicyCheckerPrompt ? '&#9662;' : '&#9656;' }} Policy Checker Prompt
+          </button>
+          <pre *ngIf="showPolicyCheckerPrompt" class="system-prompt-text">{{ policyCheckerSystemPrompt }}</pre>
+          <div *ngIf="showPolicyCheckerPrompt && !policyCheckerSystemPrompt" class="full-prompt-loading">No policy constraints active.</div>
+        </div>
+
+      </div>
+
+      <!-- Policy Check Call History -->
+      <div class="panel-card" *ngIf="policyCheckCalls.length > 0">
+        <h3 class="panel-card__title">
+          Policy Check Calls
+          <span class="chunk-count">({{ policyCheckCalls.length }})</span>
+        </h3>
+        <div class="policy-check-list">
+          <div
+            *ngFor="let call of policyCheckCalls; let i = index"
+            class="policy-check-entry">
+            <button
+              type="button"
+              class="policy-check-header"
+              (click)="expandedPolicyChecks.has(i) ? expandedPolicyChecks.delete(i) : expandedPolicyChecks.add(i)">
+              <span class="policy-check-index">#{{ i + 1 }}</span>
+              <span class="policy-check-tool">{{ call.toolName }}</span>
+              <span
+                class="policy-check-verdict"
+                [class.verdict--allowed]="call.verdict === 'ALLOWED'"
+                [class.verdict--rejected]="call.verdict !== 'ALLOWED'">
+                {{ call.verdict === 'ALLOWED' ? 'ALLOWED' : 'REJECTED' }}
+              </span>
+              <span class="policy-check-chevron">{{ expandedPolicyChecks.has(i) ? '&#9662;' : '&#9656;' }}</span>
+            </button>
+            <div *ngIf="expandedPolicyChecks.has(i)" class="policy-check-detail">
+              <p class="policy-check-label">Prompt sent to checker:</p>
+              <pre class="policy-check-prompt">{{ call.prompt }}</pre>
+              <p class="policy-check-label" *ngIf="call.verdict !== 'ALLOWED'">Rejection reason:</p>
+              <p class="policy-check-reason" *ngIf="call.verdict !== 'ALLOWED'">{{ call.verdict }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </aside>
+
+  <!-- ============================================================ -->
+  <!-- CENTER COLUMN — Execution Timeline (50%)                    -->
+  <!-- ============================================================ -->
+  <main class="col col-center">
+
+    <div class="timeline-header">
+      <h2 class="timeline-title">Execution Timeline</h2>
+      <span class="step-badge">{{ timelineSteps.length }} / ? steps</span>
+    </div>
+
+    <div class="timeline">
+
+      <!-- Empty state -->
+      <div *ngIf="timelineSteps.length === 0 && !loading" class="timeline-empty">
+        <div class="timeline-empty__icon">&#9654;</div>
+        <p>Execution will begin shortly...</p>
+      </div>
+
+      <!-- Loading initial state -->
+      <div *ngIf="timelineSteps.length === 0 && loading" class="timeline-empty">
+        <span class="spinner spinner--dark"></span>
+        <p>Waiting for agent decision...</p>
+      </div>
+
+      <!-- Completed steps -->
+      <div
+        *ngFor="let step of timelineSteps; let i = index; let last = last"
+        class="timeline-item"
+        [class.timeline-item--last]="last">
+
+        <!-- Connector line -->
+        <div class="timeline-line" *ngIf="!last"></div>
+
+        <!-- Step marker -->
+        <div class="timeline-marker timeline-marker--done">{{ i + 1 }}</div>
+
+        <!-- Step content -->
+        <div class="timeline-content">
+
+          <div class="timeline-content__header">
+            <span class="tool-name">{{ step.toolName }}</span>
+            <span class="step-time">{{ step.timestamp | date:'HH:mm:ss' }}</span>
+          </div>
+
+          <p class="tool-desc">{{ step.toolDescription }}</p>
+
+          <!-- Inputs summary -->
+          <div class="inputs-summary">
+            <span
+              *ngFor="let entry of toolInputEntries(step.inputs)"
+              class="input-chip">
+              <span class="chip-key">{{ entry.key }}</span>:
+              <span class="chip-val">{{ entry.value }}</span>
+            </span>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Current / in-progress step -->
+      <div
+        *ngIf="currentResponse?.state === 'EXECUTE' && currentResponse?.tool"
+        class="timeline-item timeline-item--active">
+
+        <div class="timeline-marker timeline-marker--active">
+          <span class="pulse-dot"></span>
+        </div>
+
+        <div class="timeline-content timeline-content--active">
+          <div class="timeline-content__header">
+            <span class="tool-name tool-name--active">{{ currentResponse?.tool?.name }}</span>
+            <span class="step-status-badge">In Progress</span>
+          </div>
+          <p class="tool-desc">{{ currentResponse?.tool?.description }}</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- ============================================================ -->
+  <!-- RIGHT COLUMN — Current Action (25%)                         -->
+  <!-- ============================================================ -->
+  <aside class="col col-right">
+
+    <div class="col-inner">
+
+      <!-- Auto-execute toggle -->
+      <div class="auto-toggle-bar" *ngIf="!isTerminal()">
+        <span class="auto-toggle-label">Auto-Execute</span>
+        <button
+          class="toggle-btn"
+          [class.toggle-btn--on]="autoExecuteEnabled"
+          [class.toggle-btn--off]="!autoExecuteEnabled"
+          (click)="onToggleAutoExecute()"
+          [attr.aria-label]="autoExecuteEnabled ? 'Pause auto-execute' : 'Resume auto-execute'">
+          <span class="toggle-track">
+            <span class="toggle-thumb" [class.toggle-thumb--on]="autoExecuteEnabled"></span>
+          </span>
+          <span class="toggle-text">{{ autoExecuteEnabled ? 'ON' : 'OFF' }}</span>
+        </button>
+      </div>
+
+      <!-- No response yet -->
+      <div *ngIf="!currentResponse && loading" class="action-card action-card--loading">
+        <span class="spinner spinner--dark"></span>
+        <p>Agent is reasoning...</p>
+      </div>
+
+      <!-- Error -->
+      <div *ngIf="errorMessage" class="alert alert-error">
+        {{ errorMessage }}
+        <button class="alert-dismiss" (click)="errorMessage = null">&times;</button>
+      </div>
+
+      <!-- -------------------------------------------------------- -->
+      <!-- EXECUTE state                                            -->
+      <!-- -------------------------------------------------------- -->
+      <div *ngIf="currentResponse?.state === 'EXECUTE'" class="action-card action-card--execute">
+
+        <div class="action-card__header">
+          <span class="state-badge badge-execute">EXECUTE</span>
+          <span *ngIf="autoExecuteEnabled && !loading && currentResponse?.tool?.name !== 'ask_clarification'" class="auto-countdown">Auto in 1.5s</span>
+        </div>
+
+        <div class="action-body">
+
+          <div class="tool-header">
+            <span class="tool-icon">&#9881;</span>
+            <span class="tool-name-large">{{ currentResponse?.tool?.name }}</span>
+          </div>
+
+          <p class="agent-message">{{ currentResponse?.message }}</p>
+
+          <!-- ask_clarification: show question + answer input -->
+          <div *ngIf="currentResponse?.tool?.name === 'ask_clarification'" class="clarification-inline">
+            <p class="clarification-question">{{ currentResponse?.toolInput?.['question'] }}</p>
+            <textarea
+              class="clarification-input"
+              rows="3"
+              placeholder="Type your answer here..."
+              [(ngModel)]="clarificationAnswer"
+              [disabled]="loading"
+              aria-label="Clarification answer">
+            </textarea>
+          </div>
+
+          <!-- inform_user: message is in toolInput, no extra display needed -->
+
+          <!-- Regular tool inputs (not for helper tools) -->
+          <div *ngIf="currentResponse?.toolInput && currentResponse?.tool?.name !== 'ask_clarification' && currentResponse?.tool?.name !== 'inform_user'" class="inputs-block">
+            <p class="inputs-block__label">Inputs</p>
+            <div
+              *ngFor="let entry of toolInputEntries(currentResponse?.toolInput ?? null)"
+              class="input-row">
+              <span class="input-row__key">{{ entry.key }}</span>
+              <span class="input-row__value">{{ entry.value }}</span>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="action-card__footer">
+          <button
+            class="btn btn-execute"
+            [disabled]="loading || (currentResponse?.tool?.name === 'ask_clarification' && !clarificationAnswer.trim())"
+            (click)="onExecute()">
+            <span *ngIf="loading" class="spinner spinner--white"></span>
+            <span *ngIf="!loading && currentResponse?.tool?.name === 'ask_clarification'">Submit Answer</span>
+            <span *ngIf="!loading && currentResponse?.tool?.name === 'inform_user'">Acknowledge</span>
+            <span *ngIf="!loading && currentResponse?.tool?.name !== 'ask_clarification' && currentResponse?.tool?.name !== 'inform_user'">Execute Tool</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- -------------------------------------------------------- -->
+      <!-- CLARIFICATION state                                      -->
+      <!-- -------------------------------------------------------- -->
+      <div *ngIf="currentResponse?.state === 'CLARIFICATION'" class="action-card action-card--clarification">
+
+        <div class="action-card__header">
+          <span class="state-badge badge-clarification">CLARIFICATION NEEDED</span>
+        </div>
+
+        <div class="action-body">
+          <p class="agent-message">{{ currentResponse?.message }}</p>
+          <textarea
+            class="clarification-input"
+            rows="3"
+            placeholder="Type your answer here..."
+            [(ngModel)]="clarificationAnswer"
+            [disabled]="loading"
+            aria-label="Clarification answer">
+          </textarea>
+        </div>
+
+        <div class="action-card__footer">
+          <button
+            class="btn btn-clarify"
+            [disabled]="!clarificationAnswer.trim() || loading"
+            (click)="onSubmitClarification()">
+            <span *ngIf="loading" class="spinner spinner--white"></span>
+            <span *ngIf="!loading">Submit Answer</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- -------------------------------------------------------- -->
+      <!-- COMPLETE state                                           -->
+      <!-- -------------------------------------------------------- -->
+      <div *ngIf="currentResponse?.state === 'COMPLETE'" class="action-card action-card--complete">
+
+        <div class="complete-icon">&#10003;</div>
+        <h3 class="complete-title">Onboarding Complete!</h3>
+        <p class="complete-message">{{ currentResponse?.message }}</p>
+
+        <div class="complete-summary">
+          <p class="complete-summary__label">{{ timelineSteps.length }} tools executed successfully</p>
+          <div class="complete-tools">
+            <span *ngFor="let step of timelineSteps" class="complete-tool-chip">
+              {{ step.toolName }}
+            </span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- -------------------------------------------------------- -->
+      <!-- UNABLE state                                             -->
+      <!-- -------------------------------------------------------- -->
+      <div *ngIf="currentResponse?.state === 'UNABLE'" class="action-card action-card--unable">
+
+        <div class="unable-icon">&#10007;</div>
+        <h3 class="unable-title">Cannot Proceed</h3>
+        <p class="unable-message">{{ currentResponse?.message }}</p>
+
+        <div class="unable-hint">
+          <p>The agent has determined it cannot complete the onboarding workflow. Review the policy constraints or revise the goal.</p>
+        </div>
+
+      </div>
+
+      <!-- -------------------------------------------------------- -->
+      <!-- Agent Turn History                                        -->
+      <!-- -------------------------------------------------------- -->
+      <div class="agent-turn-history" *ngIf="agentTurns.length > 0">
+        <h4 class="turn-history-title">Agent Turns <span class="chunk-count">({{ agentTurns.length }})</span></h4>
+        <div class="turn-list-scroll">
+          <div *ngFor="let turn of reversedTurns" class="s-turn-card">
+            <div class="s-turn-card__header">
+              <span class="s-turn-number">Turn {{ turn.turn }}</span>
+              <span class="s-state-pill" [ngClass]="statePillClass(turn.state)">{{ turn.state }}</span>
+            </div>
+            <div *ngIf="turn.toolName" class="s-turn-field">
+              <span class="s-turn-label">Tool</span>
+              <span class="s-turn-value">{{ turn.toolName }}</span>
+            </div>
+            <div class="s-turn-field">
+              <span class="s-turn-label">Message</span>
+              <p class="s-turn-message">{{ turn.message }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </aside>
+
+</div>

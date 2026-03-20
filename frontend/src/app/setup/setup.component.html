@@ -1,0 +1,137 @@
+<div class="setup-page">
+
+  <!-- ===================================================================
+       Section 1 — Document Management
+       =================================================================== -->
+  <section class="card">
+    <div class="card-header">
+      <div class="card-title-group">
+        <h2 class="card-title">Policy Documents</h2>
+        <p class="card-subtitle">Upload and manage the policy files that will be embedded into the vector store.</p>
+      </div>
+      <div class="upload-area">
+        <label class="btn btn-primary" [class.disabled]="uploadLoading">
+          <span *ngIf="!uploadLoading">+ Upload Document</span>
+          <span *ngIf="uploadLoading" class="spinner-inline"></span>
+          <span *ngIf="uploadLoading">Uploading…</span>
+          <input
+            type="file"
+            class="file-input-hidden"
+            (change)="onFileSelected($event)"
+            [disabled]="uploadLoading"
+          />
+        </label>
+      </div>
+    </div>
+
+    <div *ngIf="documentError" class="alert alert-error">
+      {{ documentError }}
+    </div>
+    <div *ngIf="uploadSuccess" class="alert alert-success">
+      {{ uploadSuccess }}
+    </div>
+
+    <div *ngIf="documentsLoading" class="loading-row">
+      <span class="spinner"></span>
+      <span>Loading documents…</span>
+    </div>
+
+    <table *ngIf="!documentsLoading && documents.length > 0" class="doc-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Size</th>
+          <th>Uploaded</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let doc of documents" class="doc-row">
+          <td class="doc-name">
+            <span class="file-icon">&#128196;</span>
+            {{ doc.name }}
+          </td>
+          <td class="doc-size">{{ formatSize(doc.sizeBytes) }}</td>
+          <td class="doc-date">{{ formatDate(doc.uploadedAt) }}</td>
+          <td class="doc-actions">
+            <button
+              class="btn btn-danger-outline btn-sm"
+              (click)="deleteDocument(doc.name)"
+              [disabled]="deletingName !== null"
+              [class.loading]="deletingName === doc.name"
+            >
+              <span *ngIf="deletingName !== doc.name">Delete</span>
+              <span *ngIf="deletingName === doc.name">
+                <span class="spinner-inline small"></span>
+              </span>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="!documentsLoading && documents.length === 0" class="empty-state">
+      <p>No policy documents yet. Upload a document to get started.</p>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       Section 2 — Vector Store
+       =================================================================== -->
+  <section class="card">
+    <div class="card-header">
+      <div class="card-title-group">
+        <h2 class="card-title">Vector Store</h2>
+        <p class="card-subtitle">
+          Create RAG embeddings from all documents in the docs/ folder.
+          This enables the Enforcer module to retrieve relevant policy chunks.
+        </p>
+      </div>
+      <button
+        class="btn btn-primary"
+        (click)="createEmbeddings()"
+        [disabled]="embeddingLoading || documents.length === 0"
+      >
+        <span *ngIf="!embeddingLoading">Create RAG Embeddings</span>
+        <span *ngIf="embeddingLoading" class="spinner-inline"></span>
+        <span *ngIf="embeddingLoading">Creating… (may take 30–60s)</span>
+      </button>
+    </div>
+
+    <div *ngIf="embeddingError" class="alert alert-error">
+      {{ embeddingError }}
+    </div>
+    <div *ngIf="embeddingSuccess" class="alert alert-success">
+      {{ embeddingSuccess }}
+    </div>
+
+    <div class="status-card" [class.status-ready]="embeddingExists" [class.status-not-ready]="!embeddingExists">
+      <div class="status-indicator">
+        <span class="status-dot"></span>
+        <span class="status-label" *ngIf="embeddingExists">
+          Ready &mdash; {{ embeddingChunkCount }} chunks indexed
+        </span>
+        <span class="status-label" *ngIf="!embeddingExists">
+          Not Created
+        </span>
+      </div>
+      <p class="status-hint" *ngIf="!embeddingExists">
+        Upload documents and click "Create RAG Embeddings" to build the vector store.
+      </p>
+      <p class="status-hint" *ngIf="embeddingExists">
+        The vector store is ready. You can proceed to the Enforcer module to run a policy query.
+      </p>
+    </div>
+
+    <div *ngIf="embeddingLoading" class="embedding-progress">
+      <div class="progress-bar">
+        <div class="progress-fill animated"></div>
+      </div>
+      <p class="progress-hint">
+        Embedding documents locally using AllMiniLM-L6-v2. No API key required.
+        This typically takes 30–60 seconds for the first run.
+      </p>
+    </div>
+  </section>
+
+</div>

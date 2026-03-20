@@ -1,0 +1,12 @@
+# 360-ticket-resolver skill configuration
+# Non-secret values only — commit this file freely.
+# Secret tokens must be set in ~/.zshrc as ATLASSIAN_API_TOKEN.
+
+jira:
+  base_url: "https://antbrains.atlassian.net"
+  username: "vijay.bhatt@kristasoft.com"
+
+bitbucket:
+  base_url: "https://bitbucket.org"
+  workspace: "syncappinc"
+  # repo_slug is auto-detected from git remote — no need to set it here

@@ -1,0 +1,1419 @@
+// ============================================================
+// Session Component Styles
+// ============================================================
+
+// ---- Variables -----------------------------------------------
+
+$blue-600:   #3182ce;
+$blue-700:   #2b6cb0;
+$blue-100:   #ebf4ff;
+$blue-200:   #bee3f8;
+$green-600:  #38a169;
+$green-700:  #276749;
+$green-100:  #f0fff4;
+$green-200:  #c6f6d5;
+$yellow-600: #d69e2e;
+$yellow-100: #fffff0;
+$yellow-200: #fefcbf;
+$red-600:    #e53e3e;
+$red-700:    #c53030;
+$red-100:    #fff5f5;
+$red-200:    #fed7d7;
+$gray-50:    #f8fafc;
+$gray-100:   #edf2f7;
+$gray-200:   #e2e8f0;
+$gray-300:   #cbd5e0;
+$gray-400:   #a0aec0;
+$gray-500:   #718096;
+$gray-700:   #4a5568;
+$gray-800:   #2d3748;
+$gray-900:   #1a202c;
+$font-sans:  'Inter', 'Segoe UI', system-ui, sans-serif;
+
+// ---- Start overlay -------------------------------------------
+
+.start-overlay {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: $gray-50;
+  font-family: $font-sans;
+  padding: 24px;
+}
+
+.start-card {
+  background: #fff;
+  border: 1px solid $gray-200;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  max-width: 540px;
+
+  &__header {
+    padding: 32px 32px 0;
+  }
+
+  &__title {
+    margin: 0 0 8px;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: $gray-900;
+    letter-spacing: -0.02em;
+  }
+
+  &__subtitle {
+    margin: 0;
+    font-size: 0.9rem;
+    color: $gray-500;
+    line-height: 1.5;
+  }
+
+  &__body {
+    padding: 24px 32px;
+  }
+
+  &__footer {
+    padding: 0 32px 32px;
+  }
+}
+
+// ---- Form controls -------------------------------------------
+
+.form-group {
+  margin-bottom: 20px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.form-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: $gray-700;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.optional-label {
+  font-weight: 400;
+  color: $gray-400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.form-textarea,
+.form-input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid $gray-300;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-family: $font-sans;
+  color: $gray-800;
+  background: $gray-50;
+  box-sizing: border-box;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  line-height: 1.5;
+
+  &:focus {
+    outline: none;
+    border-color: #63b3ed;
+    box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.15);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.form-textarea {
+  resize: vertical;
+}
+
+.form-hint {
+  margin: 4px 0 0;
+  font-size: 0.78rem;
+  color: $gray-400;
+}
+
+// ---- Three-column shell --------------------------------------
+
+.session-shell {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  background: $gray-50;
+  font-family: $font-sans;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-right: 1px solid $gray-200;
+
+  &:last-child {
+    border-right: none;
+  }
+}
+
+.col-left {
+  width: 25%;
+  min-width: 220px;
+  background: #fff;
+}
+
+.col-center {
+  width: 50%;
+  flex: 1;
+  background: $gray-50;
+}
+
+.col-right {
+  width: 25%;
+  min-width: 220px;
+  background: #fff;
+}
+
+.col-inner {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+// ---- Panel cards (left column) -------------------------------
+
+.panel-card {
+  background: #fff;
+  border: 1px solid $gray-200;
+  border-radius: 10px;
+  padding: 14px 16px;
+
+  &__title {
+    margin: 0 0 10px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: $gray-400;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+}
+
+.goal-card {
+  border-left: 3px solid $blue-600;
+}
+
+.goal-text {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: $gray-800;
+}
+
+.session-meta {
+  border-left: 3px solid $gray-300;
+}
+
+.session-id {
+  margin: 0 0 4px;
+  font-size: 0.7rem;
+  color: $gray-500;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  word-break: break-all;
+}
+
+.step-count {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: $blue-600;
+}
+
+.empty-hint {
+  font-size: 0.8rem;
+  color: $gray-400;
+  font-style: italic;
+}
+
+.btn-new-session {
+  margin-top: 8px;
+  padding: 5px 12px;
+  background: #edf2f7;
+  border: 1px solid #cbd5e0;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #4a5568;
+  cursor: pointer;
+  transition: background 0.15s;
+  width: 100%;
+
+  &:hover {
+    background: #e2e8f0;
+  }
+}
+
+.policy-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+// ---- Source badges -------------------------------------------
+
+.source-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 20px;
+  text-transform: lowercase;
+  letter-spacing: 0.01em;
+
+  &.badge-security {
+    background: $red-100;
+    color: $red-700;
+    border: 1px solid $red-200;
+  }
+
+  &.badge-hr {
+    background: #fffaf0;
+    color: #c05621;
+    border: 1px solid #fbd38d;
+  }
+
+  &.badge-it {
+    background: $blue-100;
+    color: $blue-700;
+    border: 1px solid $blue-200;
+  }
+
+  &.badge-privacy {
+    background: #faf5ff;
+    color: #6b46c1;
+    border: 1px solid #e9d8fd;
+  }
+
+  &.badge-default {
+    background: $gray-100;
+    color: $gray-700;
+    border: 1px solid $gray-200;
+  }
+}
+
+// ---- Timeline header -----------------------------------------
+
+.timeline-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid $gray-200;
+  background: #fff;
+}
+
+.timeline-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: $gray-900;
+  flex: 1;
+}
+
+.step-badge {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: $blue-600;
+  background: $blue-100;
+  padding: 3px 10px;
+  border-radius: 12px;
+}
+
+// ---- Timeline ------------------------------------------------
+
+.timeline {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: $gray-400;
+  font-size: 0.9rem;
+
+  &__icon {
+    font-size: 2rem;
+    opacity: 0.3;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.timeline-item {
+  display: flex;
+  gap: 16px;
+  position: relative;
+  padding-bottom: 28px;
+
+  &--last {
+    padding-bottom: 0;
+  }
+
+  &--active {
+    padding-bottom: 0;
+  }
+}
+
+.timeline-line {
+  position: absolute;
+  left: 18px;
+  top: 36px;
+  bottom: 0;
+  width: 2px;
+  background: $gray-200;
+}
+
+.timeline-marker {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  position: relative;
+  z-index: 1;
+
+  &--done {
+    background: $green-100;
+    color: $green-700;
+    border: 2px solid $green-200;
+  }
+
+  &--active {
+    background: $blue-100;
+    border: 2px solid $blue-200;
+  }
+}
+
+// Pulsing dot for the active step
+.pulse-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: $blue-600;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.8);
+  }
+}
+
+.timeline-content {
+  flex: 1;
+  min-width: 0;
+
+  &--active {
+    background: $blue-100;
+    border: 1px solid $blue-200;
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+}
+
+.tool-name {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: $gray-900;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+
+  &--active {
+    color: $blue-700;
+  }
+}
+
+.step-time {
+  margin-left: auto;
+  font-size: 0.72rem;
+  color: $gray-400;
+  font-family: monospace;
+}
+
+.step-status-badge {
+  margin-left: auto;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: $blue-600;
+  background: #fff;
+  border: 1px solid $blue-200;
+  border-radius: 10px;
+  padding: 2px 8px;
+}
+
+.tool-desc {
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  color: $gray-500;
+  line-height: 1.4;
+}
+
+.inputs-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.input-chip {
+  font-size: 0.72rem;
+  background: $gray-100;
+  border-radius: 6px;
+  padding: 2px 8px;
+  color: $gray-700;
+}
+
+.chip-key {
+  font-weight: 600;
+  color: $gray-500;
+}
+
+.chip-val {
+  color: $gray-800;
+}
+
+// ---- Right column — action cards -----------------------------
+
+.auto-toggle-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 4px 4px;
+}
+
+.auto-toggle-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: $gray-500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.toggle-track {
+  display: inline-block;
+  width: 36px;
+  height: 20px;
+  border-radius: 10px;
+  background: $gray-300;
+  position: relative;
+  transition: background 0.2s;
+
+  .toggle-btn--on & {
+    background: $blue-600;
+  }
+}
+
+.toggle-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: left 0.2s;
+
+  &--on {
+    left: 19px;
+  }
+}
+
+.toggle-text {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: $gray-500;
+  letter-spacing: 0.05em;
+
+  .toggle-btn--on & {
+    color: $blue-600;
+  }
+}
+
+// ---- Action cards -------------------------------------------
+
+.action-card {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid $gray-200;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 14px;
+    border-bottom: 1px solid $gray-200;
+  }
+
+  &__footer {
+    padding: 12px 14px;
+    border-top: 1px solid $gray-200;
+    background: $gray-50;
+  }
+
+  &--loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 32px;
+    color: $gray-400;
+    font-size: 0.875rem;
+  }
+}
+
+.action-body {
+  padding: 14px 14px 12px;
+}
+
+// EXECUTE card
+.action-card--execute {
+  border-color: $blue-200;
+
+  .action-card__header {
+    background: $blue-100;
+    border-bottom-color: $blue-200;
+  }
+
+  .action-card__footer {
+    background: #f0f7ff;
+    border-top-color: $blue-200;
+  }
+}
+
+.tool-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.tool-icon {
+  font-size: 1.1rem;
+}
+
+.tool-name-large {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: $gray-900;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+.agent-message {
+  margin: 0 0 12px;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: $gray-700;
+}
+
+.auto-countdown {
+  margin-left: auto;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: $blue-600;
+  background: #fff;
+  border: 1px solid $blue-200;
+  border-radius: 10px;
+  padding: 2px 8px;
+  animation: blink 1s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.inputs-block {
+  background: $gray-50;
+  border: 1px solid $gray-200;
+  border-radius: 8px;
+  padding: 10px 12px;
+
+  &__label {
+    margin: 0 0 8px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: $gray-400;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+}
+
+.input-row {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  margin-bottom: 4px;
+  font-size: 0.78rem;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  &__key {
+    flex-shrink: 0;
+    font-weight: 600;
+    color: $gray-500;
+    min-width: 80px;
+  }
+
+  &__value {
+    color: $gray-800;
+    word-break: break-word;
+  }
+}
+
+// CLARIFICATION card
+.action-card--clarification {
+  border-color: $yellow-200;
+
+  .action-card__header {
+    background: $yellow-100;
+    border-bottom-color: $yellow-200;
+  }
+
+  .action-card__footer {
+    background: $yellow-100;
+    border-top-color: $yellow-200;
+  }
+}
+
+.clarification-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid $gray-300;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-family: $font-sans;
+  color: $gray-800;
+  background: $gray-50;
+  resize: vertical;
+  box-sizing: border-box;
+  line-height: 1.5;
+  margin-top: 10px;
+
+  &:focus {
+    outline: none;
+    border-color: #63b3ed;
+    box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.15);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+  }
+}
+
+// COMPLETE card
+.action-card--complete {
+  border-color: $green-200;
+  background: $green-100;
+  text-align: center;
+  padding: 28px 20px;
+}
+
+.complete-icon {
+  font-size: 2.5rem;
+  color: $green-600;
+  margin-bottom: 10px;
+}
+
+.complete-title {
+  margin: 0 0 10px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: $green-700;
+}
+
+.complete-message {
+  margin: 0 0 16px;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: $green-700;
+}
+
+.complete-summary {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid $green-200;
+  border-radius: 8px;
+  padding: 12px 14px;
+
+  &__label {
+    margin: 0 0 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: $green-700;
+  }
+}
+
+.complete-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+
+.complete-tool-chip {
+  font-size: 0.7rem;
+  font-weight: 600;
+  background: $green-200;
+  color: $green-700;
+  border-radius: 12px;
+  padding: 3px 10px;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+// UNABLE card
+.action-card--unable {
+  border-color: $red-200;
+  background: $red-100;
+  text-align: center;
+  padding: 28px 20px;
+}
+
+.unable-icon {
+  font-size: 2rem;
+  color: $red-600;
+  margin-bottom: 10px;
+}
+
+.unable-title {
+  margin: 0 0 10px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: $red-700;
+}
+
+.unable-message {
+  margin: 0 0 14px;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: $red-700;
+  font-weight: 500;
+}
+
+.unable-hint {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid $red-200;
+  border-radius: 8px;
+  padding: 10px 14px;
+
+  p {
+    margin: 0;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: $red-700;
+  }
+}
+
+// ---- State badges --------------------------------------------
+
+.state-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+
+  &.badge-execute {
+    background: $blue-100;
+    color: $blue-700;
+    border: 1px solid $blue-200;
+  }
+
+  &.badge-clarification {
+    background: $yellow-100;
+    color: $yellow-600;
+    border: 1px solid $yellow-200;
+  }
+
+  &.badge-complete {
+    background: $green-100;
+    color: $green-700;
+    border: 1px solid $green-200;
+  }
+
+  &.badge-unable {
+    background: $red-100;
+    color: $red-700;
+    border: 1px solid $red-200;
+  }
+}
+
+// ---- Buttons ------------------------------------------------
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s, opacity 0.15s;
+  font-family: $font-sans;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.btn-block {
+  width: 100%;
+  padding: 12px 0;
+}
+
+.btn-primary {
+  background: $blue-600;
+  color: #fff;
+
+  &:hover:not(:disabled) {
+    background: $blue-700;
+  }
+}
+
+.btn-execute {
+  width: 100%;
+  padding: 10px 0;
+  background: $blue-600;
+  color: #fff;
+
+  &:hover:not(:disabled) {
+    background: $blue-700;
+  }
+}
+
+.btn-clarify {
+  width: 100%;
+  padding: 10px 0;
+  background: #d69e2e;
+  color: #fff;
+
+  &:hover:not(:disabled) {
+    background: #b7791f;
+  }
+}
+
+// ---- Alerts -------------------------------------------------
+
+.alert {
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+
+  &-error {
+    background: $red-100;
+    color: $red-700;
+    border: 1px solid $red-200;
+  }
+}
+
+.alert-dismiss {
+  margin-left: auto;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  color: $red-600;
+  line-height: 1;
+  flex-shrink: 0;
+
+  &:hover {
+    color: $red-700;
+  }
+}
+
+// ---- Spinners -----------------------------------------------
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+
+  &--white {
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #fff;
+  }
+
+  &--dark {
+    border: 2px solid rgba(0, 0, 0, 0.12);
+    border-top-color: $gray-500;
+  }
+}
+
+// ---- Policy chunk mini cards --------------------------------
+
+.chunk-count {
+  font-size: 0.75rem;
+  color: #718096;
+  font-weight: 400;
+}
+
+.policy-chunk-mini {
+  padding: 8px 0;
+  border-bottom: 1px solid #edf2f7;
+
+  &:last-child { border-bottom: none; }
+}
+
+.source-badge--mini {
+  font-size: 0.65rem;
+  padding: 2px 6px;
+}
+
+.policy-chunk-mini__text {
+  margin: 4px 0 0;
+  font-size: 0.75rem;
+  color: #4a5568;
+  line-height: 1.4;
+}
+
+// ---- Enforcing policies panel -------------------------------
+
+.panel-card__title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.expand-btn {
+  background: none;
+  border: 1px solid #cbd5e0;
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 0.7rem;
+  color: #4a5568;
+  cursor: pointer;
+  white-space: nowrap;
+
+  &:hover { background: #edf2f7; }
+}
+
+.policy-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.full-prompt-box {
+  background: #f7fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 10px 12px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.full-prompt-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #a0aec0;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.prompt-chunk-entry {
+  padding: 8px 0;
+  border-bottom: 1px solid #edf2f7;
+
+  &:last-child { border-bottom: none; }
+}
+
+.prompt-chunk-entry__header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.prompt-chunk-index {
+  font-size: 0.7rem;
+  color: #a0aec0;
+  font-weight: 600;
+}
+
+.prompt-chunk-entry__text {
+  margin: 0;
+  font-size: 0.72rem;
+  color: #4a5568;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+// ---- Full system prompt display -----------------------------
+
+.system-prompt-text {
+  margin: 0;
+  font-size: 0.7rem;
+  font-family: 'SFMono-Regular', 'Consolas', monospace;
+  color: #2d3748;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.full-prompt-loading {
+  font-size: 0.75rem;
+  color: #a0aec0;
+  font-style: italic;
+}
+
+// ---- System prompts accordion --------------------------------
+
+.prompt-section {
+  margin-bottom: 8px;
+}
+
+.prompt-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #4a5568;
+  padding: 4px 0;
+  text-align: left;
+  width: 100%;
+
+  &:hover { color: #2d3748; }
+}
+
+// ---- Agent turn history (right column) -----------------------
+
+.agent-turn-history {
+  margin-top: 16px;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 12px;
+}
+
+.turn-history-title {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #718096;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0 0 8px;
+}
+
+.turn-list-scroll {
+  max-height: 320px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.s-turn-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.s-turn-card__header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.s-turn-number {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #a0aec0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.s-state-pill {
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+
+  &.pill--execute       { background: #e8f5e9; color: #2e7d32; }
+  &.pill--clarification { background: #fff8e1; color: #f57f17; }
+  &.pill--unable        { background: #ffebee; color: #c62828; }
+  &.pill--complete      { background: #e3f2fd; color: #1565c0; }
+}
+
+.s-turn-field {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.s-turn-label {
+  font-size: 0.63rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #a0aec0;
+}
+
+.s-turn-value {
+  font-size: 0.75rem;
+  color: #2d3748;
+  font-family: monospace;
+}
+
+.s-turn-message {
+  margin: 0;
+  font-size: 0.75rem;
+  color: #4a5568;
+  line-height: 1.4;
+}
+
+// ---- Policy Check Call History --------------------------------
+
+.policy-check-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.policy-check-entry {
+  border: 1px solid $gray-200;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.policy-check-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 7px 10px;
+  background: $gray-50;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: $font-sans;
+  transition: background 0.15s;
+
+  &:hover {
+    background: $gray-100;
+  }
+}
+
+.policy-check-index {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: $gray-400;
+  min-width: 22px;
+}
+
+.policy-check-tool {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: $gray-800;
+  font-family: monospace;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.policy-check-verdict {
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+
+  &.verdict--allowed {
+    background: $green-100;
+    color: $green-700;
+    border: 1px solid $green-200;
+  }
+
+  &.verdict--rejected {
+    background: $red-100;
+    color: $red-700;
+    border: 1px solid $red-200;
+  }
+}
+
+.policy-check-chevron {
+  font-size: 0.65rem;
+  color: $gray-400;
+  margin-left: 2px;
+}
+
+.policy-check-detail {
+  padding: 10px;
+  border-top: 1px solid $gray-200;
+  background: #fff;
+}
+
+.policy-check-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: $gray-400;
+  margin: 0 0 4px 0;
+}
+
+.policy-check-prompt {
+  background: $gray-50;
+  border: 1px solid $gray-200;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 0.68rem;
+  line-height: 1.5;
+  color: $gray-700;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0 0 8px 0;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.policy-check-reason {
+  font-size: 0.72rem;
+  color: $red-700;
+  margin: 0;
+  line-height: 1.4;
+}
+
+// ---- Enforcement Mode Toggle (start form) ---------------------
+
+.mode-toggle-group {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.mode-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 2px solid $gray-200;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  font-family: $font-sans;
+
+  &:hover:not(:disabled) {
+    border-color: $gray-400;
+    background: $gray-50;
+  }
+
+  &--active {
+    border-color: $blue-600;
+    background: $blue-100;
+
+    .mode-btn__label {
+      color: $blue-700;
+    }
+
+    .mode-btn__desc {
+      color: $blue-600;
+    }
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.mode-btn__label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: $gray-700;
+}
+
+.mode-btn__desc {
+  font-size: 0.7rem;
+  color: $gray-500;
+}

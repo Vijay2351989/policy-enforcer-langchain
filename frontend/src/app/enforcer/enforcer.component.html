@@ -1,0 +1,178 @@
+<div class="enforcer-shell">
+
+  <!-- ======================================================= -->
+  <!-- LEFT PANEL — Active Policy Constraints (25%)            -->
+  <!-- ======================================================= -->
+  <section class="panel panel-left">
+
+    <header class="panel-header">
+      <h2 class="panel-title">Active Policy Constraints</h2>
+      <span *ngIf="briefs.length > 0" class="chunk-count-badge">{{ briefs.length }}</span>
+    </header>
+
+    <!-- Empty state -->
+    <div *ngIf="briefs.length === 0" class="empty-state">
+      <div class="empty-icon">&#128196;</div>
+      <p class="empty-text">No policies selected yet. Start by entering your goal.</p>
+    </div>
+
+    <!-- Chunks list -->
+    <div class="chunks-container" *ngIf="briefs.length > 0">
+
+      <div
+        *ngFor="let brief of briefs; let i = index"
+        class="chunk-card">
+
+        <div class="chunk-card__header">
+          <span class="source-badge" [ngClass]="sourceBadgeClass(brief.documentReference)">
+            {{ brief.documentReference }}
+          </span>
+          <span class="score-badge">{{ formatScore(brief.relevanceScore) }}</span>
+        </div>
+
+        <p class="chunk-card__content">{{ brief.summary || brief.chunk }}</p>
+
+      </div>
+
+    </div>
+
+    <!-- UNABLE state hint in left panel -->
+    <div *ngIf="currentState === 'UNABLE' && briefs.length === 0" class="unable-hint">
+      <p>No matching policies found above the relevance threshold. Describe the scenario in more detail in the chat, or state a custom rule directly (e.g. "enforce that X").</p>
+    </div>
+
+  </section>
+
+  <!-- ======================================================= -->
+  <!-- MIDDLE PANEL — Chat (40%)                               -->
+  <!-- ======================================================= -->
+  <section class="panel panel-right">
+
+    <header class="panel-header">
+      <h2 class="panel-title">Policy Selection Chat</h2>
+      <button
+        *ngIf="sessionId"
+        type="button"
+        class="btn-new-session"
+        (click)="onNewSession()">
+        New Session
+      </button>
+    </header>
+
+    <!-- Agent state indicator — visible once a session is established -->
+    <div *ngIf="sessionId && currentState" class="enforcer-state-bar" [ngClass]="stateBarClass()">
+      <span class="state-indicator-dot"></span>
+      <span>{{ stateLabel() }}</span>
+    </div>
+
+    <!-- Chat history -->
+    <div class="chat-history" #chatScroll>
+
+      <div *ngIf="messages.length === 0" class="chat-placeholder">
+        <p>Type your goal below to begin.</p>
+        <p class="chat-example">Example: <em>Onboard Sarah Chen as a Senior Engineer in the payments team</em></p>
+      </div>
+
+      <div
+        *ngFor="let msg of messages"
+        class="message-row"
+        [class.message-row--user]="msg.role === 'user'"
+        [class.message-row--assistant]="msg.role === 'assistant'">
+
+        <div class="bubble" [class.bubble--user]="msg.role === 'user'" [class.bubble--assistant]="msg.role === 'assistant'">
+          {{ msg.content }}
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Input area -->
+    <footer class="chat-footer">
+      <textarea
+        class="chat-input"
+        rows="2"
+        placeholder="Type a message…"
+        [(ngModel)]="inputMessage"
+        (keydown)="onInputKeydown($event)"
+        [class.input--clarification]="currentState === 'CLARIFICATION'"
+        aria-label="Chat input">
+      </textarea>
+      <button
+        type="button"
+        class="btn btn-send"
+        [disabled]="!inputMessage.trim() || loading"
+        (click)="onSend()">
+        <span *ngIf="loading" class="spinner"></span>
+        <span *ngIf="!loading">Send</span>
+      </button>
+    </footer>
+
+  </section>
+
+  <!-- ======================================================= -->
+  <!-- RIGHT PANEL — Agent Decisions (35%)                     -->
+  <!-- ======================================================= -->
+  <section class="panel panel-agent">
+    <header class="panel-header">
+      <h2 class="panel-title">Agent Decisions</h2>
+      <span *ngIf="turns.length > 0" class="chunk-count-badge">{{ turns.length }}</span>
+    </header>
+
+    <div *ngIf="turns.length === 0" class="empty-state">
+      <div class="empty-icon">&#129302;</div>
+      <p class="empty-text">Agent decisions will appear here after each turn.</p>
+    </div>
+
+    <div class="agent-turns" *ngIf="turns.length > 0">
+      <div *ngFor="let turn of reversedTurns" class="turn-card">
+
+        <!-- header with turn number and state badge -->
+        <div class="turn-card__header">
+          <span class="turn-number">Turn {{ turn.turn }}</span>
+          <span class="state-pill" [ngClass]="statePillClass(turn.agentDecision?.state)">
+            {{ turn.agentDecision?.state || 'UNKNOWN' }}
+          </span>
+        </div>
+
+        <!-- user message -->
+        <div class="turn-section">
+          <span class="turn-label">User</span>
+          <p class="turn-text turn-text--user">{{ turn.userMessage }}</p>
+        </div>
+
+        <!-- search queries -->
+        <div class="turn-section" *ngIf="turn.agentDecision?.searchQueries?.length">
+          <span class="turn-label">Search{{ turn.agentDecision!.addResults ? ' + Add' : ' (Q&amp;A)' }}</span>
+          <ul class="turn-list">
+            <li *ngFor="let q of turn.agentDecision!.searchQueries">{{ q }}</li>
+          </ul>
+        </div>
+
+        <!-- removes -->
+        <div class="turn-section" *ngIf="turn.agentDecision?.remove?.length">
+          <span class="turn-label">Removed IDs</span>
+          <ul class="turn-list turn-list--remove">
+            <li *ngFor="let id of turn.agentDecision!.remove">{{ id }}</li>
+          </ul>
+        </div>
+
+        <!-- custom adds -->
+        <div class="turn-section" *ngIf="turn.agentDecision?.customAdd?.length">
+          <span class="turn-label">Custom Rules Added</span>
+          <ul class="turn-list">
+            <li *ngFor="let rule of turn.agentDecision!.customAdd">{{ rule }}</li>
+          </ul>
+        </div>
+
+        <!-- no-op / fallback message -->
+        <div class="turn-section" *ngIf="!turn.agentDecision?.searchQueries?.length && !turn.agentDecision?.remove?.length && !turn.agentDecision?.customAdd?.length">
+          <span class="turn-label">Action</span>
+          <p class="turn-text">{{ turn.agentDecision?.message || '—' }}</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</div>
